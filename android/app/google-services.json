@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1050003032099",
+    "project_id": "classtrack-7789f",
+    "storage_bucket": "classtrack-7789f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1050003032099:android:e4fbb1e04a7dc345554996",
+        "android_client_info": {
+          "package_name": "com.example.nctu_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnjPn4N4bNIrolg7gFnD3jZqxQ7CZvMpM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
