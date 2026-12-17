@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
 import 'package:nctu_app/core/constant/app_text_style.dart';
@@ -72,9 +73,10 @@ class _StartView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<StartAttendanceProvider>();
+    final colors = context.colors;
 
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
@@ -88,22 +90,28 @@ class _StartView extends StatelessWidget {
                     onPressed: () => Navigator.of(context).maybePop(),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back_ios_new_rounded,
                       size: 20,
-                      color: AppColors.primaryText,
+                      color: colors.primaryText,
                     ),
                   ),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Start Attendance',
-                        style: AppTextStyles.pageTitle),
+                    Text(
+                      'Start Attendance',
+                      style: AppTextStyles.pageTitle.copyWith(
+                        color: colors.primaryText,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       classEntity.name,
-                      style: AppTextStyles.greeting,
+                      style: AppTextStyles.greeting.copyWith(
+                        color: colors.secondaryText,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -113,7 +121,12 @@ class _StartView extends StatelessWidget {
             ),
             const SizedBox(height: 28),
 
-            const Text('Mode', style: AppTextStyles.fieldLabel),
+            Text(
+              'Mode',
+              style: AppTextStyles.fieldLabel.copyWith(
+                color: colors.primaryText,
+              ),
+            ),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -136,13 +149,18 @@ class _StartView extends StatelessWidget {
                 ),
               ],
             ),
-                        if (p.mode == SessionMode.quiz) ...[
+            if (p.mode == SessionMode.quiz) ...[
               const SizedBox(height: 22),
               const QuizPickerSection(),
             ],
             const SizedBox(height: 22),
 
-            const Text('Duration', style: AppTextStyles.fieldLabel),
+            Text(
+              'Duration',
+              style: AppTextStyles.fieldLabel.copyWith(
+                color: colors.primaryText,
+              ),
+            ),
             const SizedBox(height: 8),
             _ChoiceRow(
               values: const [1, 2, 5, 10],
@@ -152,7 +170,12 @@ class _StartView extends StatelessWidget {
             ),
             const SizedBox(height: 22),
 
-            const Text('Allowed radius', style: AppTextStyles.fieldLabel),
+            Text(
+              'Allowed radius',
+              style: AppTextStyles.fieldLabel.copyWith(
+                color: colors.primaryText,
+              ),
+            ),
             const SizedBox(height: 8),
             _ChoiceRow(
               values: const [30, 50, 100],
@@ -165,20 +188,27 @@ class _StartView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: colors.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.neutral.withOpacity(0.6)),
+                border: Border.all(
+                  color: colors.neutral.withOpacity(0.6),
+                ),
               ),
               child: Row(
-                children: const [
-                  Icon(Icons.my_location_rounded,
-                      color: AppColors.primaryGreen, size: 20),
-                  SizedBox(width: 10),
+                children: [
+                  Icon(
+                    Icons.my_location_rounded,
+                    color: colors.primaryGreen,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Your current location will be used as the reference point.',
                       style: TextStyle(
-                          fontSize: 12, color: AppColors.secondaryText),
+                        fontSize: 12,
+                        color: colors.secondaryText,
+                      ),
                     ),
                   ),
                 ],
@@ -192,23 +222,27 @@ class _StartView extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: p.isLoading ? null : () => _onStart(context),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryGreen,
+                  backgroundColor: colors.primaryGreen,
                   disabledBackgroundColor:
-                      AppColors.primaryGreen.withOpacity(0.6),
+                      colors.primaryGreen.withOpacity(0.6),
+                  foregroundColor: colors.onPrimary,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 child: p.isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: colors.onPrimary,
+                        ),
                       )
-                    : const Text(
+                    : Text(
                         'Start Session',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: colors.onPrimary,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
@@ -237,27 +271,30 @@ class _ChoiceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Wrap(
       spacing: 10,
       runSpacing: 8,
       children: values.map((v) {
         final isSel = v == selected;
+
         return ChoiceChip(
           label: Text(label(v)),
           selected: isSel,
           showCheckmark: false,
           onSelected: (_) => onSelected(v),
-          selectedColor: AppColors.primaryGreen,
-          backgroundColor: AppColors.surface,
+          selectedColor: colors.primaryGreen,
+          backgroundColor: colors.surface,
           side: BorderSide(
             color: isSel
-                ? AppColors.primaryGreen
-                : AppColors.neutral.withOpacity(0.8),
+                ? colors.primaryGreen
+                : colors.neutral.withOpacity(0.8),
           ),
           labelStyle: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: isSel ? Colors.white : AppColors.primaryText,
+            color: isSel ? colors.onPrimary : colors.primaryText,
           ),
         );
       }).toList(),

@@ -47,15 +47,20 @@ class _MyClassesViewState extends State<_MyClassesView> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.pushNamed(context, AppRoutes.createClass),
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: AppColors.surface,
+        backgroundColor: colors.primaryGreen,
+        foregroundColor: colors.onPrimary,
         elevation: 2,
         icon: const Icon(Icons.add_rounded),
-        label: const Text(AppStrings.addClass, style: AppTextStyles.button),
+        label: Text(
+          AppStrings.addClass,
+          style: AppTextStyles.button.copyWith(color: colors.onPrimary),
+        ),
       ),
       body: SafeArea(
         child: Column(
@@ -71,25 +76,29 @@ class _MyClassesViewState extends State<_MyClassesView> {
                       onPressed: () => Navigator.of(context).maybePop(),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_ios_new_rounded,
                         size: 20,
-                        color: AppColors.primaryText,
+                        color: colors.primaryText,
                       ),
                     ),
                   ),
                   Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Text(
                         AppStrings.myClasses,
-                        style: AppTextStyles.pageTitle,
+                        style: AppTextStyles.pageTitle.copyWith(
+                          color: colors.primaryText,
+                        ),
                         textAlign: TextAlign.center,
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(
                         AppStrings.manageYourClasses,
-                        style: AppTextStyles.greeting,
+                        style: AppTextStyles.greeting.copyWith(
+                          color: colors.secondaryText,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -107,23 +116,24 @@ class _MyClassesViewState extends State<_MyClassesView> {
                 controller: _searchController,
                 onChanged: (v) => setState(() => _query = v.trim()),
                 textInputAction: TextInputAction.search,
+                style: TextStyle(color: colors.primaryText),
                 decoration: InputDecoration(
                   hintText: 'Search classes',
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     fontSize: 14,
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                   ),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search_rounded,
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                   ),
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.close_rounded,
                             size: 20,
-                            color: AppColors.secondaryText,
+                            color: colors.secondaryText,
                           ),
                           onPressed: () {
                             _searchController.clear();
@@ -132,18 +142,18 @@ class _MyClassesViewState extends State<_MyClassesView> {
                           },
                         ),
                   filled: true,
-                  fillColor: Colors.white.withOpacity(0.6),
+                  fillColor: colors.surface,
                   contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: AppColors.primaryGreen.withOpacity(0.2),
+                      color: colors.primaryGreen.withOpacity(0.2),
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: AppColors.primaryGreen,
+                    borderSide: BorderSide(
+                      color: colors.primaryGreen,
                     ),
                   ),
                 ),
@@ -162,15 +172,20 @@ class _MyClassesViewState extends State<_MyClassesView> {
 
 class _ClassesBody extends StatelessWidget {
   final String query;
+
   const _ClassesBody({required this.query});
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Consumer<MyClassesProvider>(
       builder: (context, provider, _) {
         if (provider.isLoading) {
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.primaryGreen),
+          return Center(
+            child: CircularProgressIndicator(
+              color: colors.primaryGreen,
+            ),
           );
         }
 
@@ -179,15 +194,25 @@ class _ClassesBody extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(provider.error!, style: AppTextStyles.cardTitle),
+                Text(
+                  provider.error!,
+                  style: AppTextStyles.cardTitle.copyWith(
+                    color: colors.primaryText,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                const Text(AppStrings.checkInternetConnection,
-                    style: AppTextStyles.footnote),
+                Text(
+                  AppStrings.checkInternetConnection,
+                  style: AppTextStyles.footnote.copyWith(
+                    color: colors.secondaryText,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: provider.retry,
                   style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primaryGreen),
+                    foregroundColor: colors.primaryGreen,
+                  ),
                   child: const Text(AppStrings.retry),
                 ),
               ],
@@ -196,6 +221,7 @@ class _ClassesBody extends StatelessWidget {
         }
 
         if (provider.classes.isEmpty) return const EmptyClassesView();
+
         final q = query.toLowerCase();
         final classes = q.isEmpty
             ? provider.classes
@@ -211,31 +237,33 @@ class _ClassesBody extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(22, 0, 20, 10),
               child: Text(
                 '${classes.length} ${classes.length == 1 ? 'Class' : 'Classes'}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.secondaryText,
+                  color: colors.secondaryText,
                 ),
               ),
             ),
 
             Expanded(
               child: classes.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Text(
                         'No classes found',
                         style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.secondaryText,
+                          color: colors.secondaryText,
                         ),
                       ),
                     )
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 96),
                       itemCount: classes.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 14),
+                      separatorBuilder: (_, __) =>
+                          const SizedBox(height: 14),
                       itemBuilder: (context, index) {
                         final item = classes[index];
+
                         return ClassCard(
                           key: ValueKey(item.id),
                           name: item.name,

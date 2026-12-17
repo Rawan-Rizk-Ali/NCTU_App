@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:nctu_app/core/constant/app_color.dart';
-import 'package:nctu_app/core/constant/app_strings.dart';
 import 'package:nctu_app/core/routes/app_routes.dart';
+import 'package:nctu_app/core/widgets/settings_button.dart';
+import 'package:nctu_app/l10n/app_localizations.dart';
 
 import 'package:nctu_app/features/Authentication/domain/entities/student_entity.dart';
 import 'package:nctu_app/features/Authentication/presentation/providers/auth_provider.dart';
@@ -20,16 +21,19 @@ class StudentHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Consumer<AuthProvider>(
       builder: (context, auth, child) {
         final user = auth.user;
 
         if (user == null && auth.isLoading) {
-          return const Scaffold(
-            backgroundColor: AppColors.screenBackground,
+          return Scaffold(
+            backgroundColor: colors.screenBackground,
             body: Center(
               child: CircularProgressIndicator(
-                color: AppColors.primaryGreen,
+                color: colors.primaryGreen,
               ),
             ),
           );
@@ -40,10 +44,13 @@ class StudentHomePage extends StatelessWidget {
         }
 
         if (user is! StudentEntity) {
-          return const Scaffold(
-            backgroundColor: AppColors.screenBackground,
+          return Scaffold(
+            backgroundColor: colors.screenBackground,
             body: Center(
-              child: Text(AppStrings.student),
+              child: Text(
+                l10n.student,
+                style: TextStyle(color: colors.primaryText),
+              ),
             ),
           );
         }
@@ -56,21 +63,27 @@ class StudentHomePage extends StatelessWidget {
   }
 
   Widget _buildLoginRequired(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(50),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.person_outline_rounded,
                 size: 55,
-                color: AppColors.primaryGreen,
+                color: colors.primaryGreen,
               ),
               const SizedBox(height: 14),
-              const Text(AppStrings.signInToContinue),
+              Text(
+                l10n.signInToContinue,
+                style: TextStyle(color: colors.primaryText),
+              ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () {
@@ -80,7 +93,7 @@ class StudentHomePage extends StatelessWidget {
                     (route) => false,
                   );
                 },
-                child: const Text(AppStrings.login),
+                child: Text(l10n.login),
               ),
             ],
           ),
@@ -106,31 +119,42 @@ class _StudentHomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     final displayName = studentName.trim().isEmpty
-        ? AppStrings.student
+        ? l10n.student
         : studentName.trim();
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-
         SystemNavigator.pop();
       },
       child: Scaffold(
-        backgroundColor: AppColors.screenBackground,
+        backgroundColor: colors.screenBackground,
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(22, 34, 22, 16),
+            padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
             children: [
-              StudentHeader(studentName: displayName),
+              const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SettingsButton(),
+              ),
+
+              const SizedBox(height: 14),
+
+              StudentHeader(
+                studentName: displayName,
+              ),
 
               const SizedBox(height: 34),
 
               StudentHomeCard(
                 icon: Icons.auto_stories_rounded,
-                title: AppStrings.myClasses,
-                subtitle: AppStrings.viewYourEnrolledClasses,
+                title: l10n.myClasses,
+                subtitle: l10n.viewYourEnrolledClasses,
                 onTap: () => _openClasses(context),
               ),
 
@@ -138,8 +162,8 @@ class _StudentHomeContent extends StatelessWidget {
 
               StudentHomeCard(
                 icon: Icons.edit_calendar_rounded,
-                title: AppStrings.upcomingQuiz,
-                subtitle: AppStrings.checkYourQuizSchedule,
+                title: l10n.upcomingQuiz,
+                subtitle: l10n.checkYourQuizSchedule,
                 tint: const Color(0xFFE39A6B),
                 onTap: () => _openClasses(context),
               ),

@@ -343,6 +343,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening'**
+  String get goodEvening;
+
+  /// No description provided for @pleaseLoginFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please login first.'**
+  String get pleaseLoginFirst;
+
+  /// No description provided for @startAttendanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new attendance session'**
+  String get startAttendanceSubtitle;
+
+  /// No description provided for @quizResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View quiz results'**
+  String get quizResultsSubtitle;
+
+  /// No description provided for @doctorPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr.'**
+  String get doctorPrefix;
+
+  /// No description provided for @myProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get myProfile;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @unableToLoadProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load profile'**
+  String get unableToLoadProfile;
+
+  /// No description provided for @personalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get personalInformation;
+
+  /// No description provided for @academicInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Academic Information'**
+  String get academicInformation;
+
+  /// No description provided for @myCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'My Courses'**
+  String get myCourses;
+
+  /// No description provided for @noCoursesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses available'**
+  String get noCoursesAvailable;
+
+  /// No description provided for @notProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get notProvided;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @enterFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get enterFullName;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @enterPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your phone number'**
+  String get enterPhone;
+
+  /// No description provided for @enterValidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get enterValidPhone;
+
+  /// No description provided for @department.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get department;
+
+  /// No description provided for @enterDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your department'**
+  String get enterDepartment;
+
+  /// No description provided for @selectGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Gender'**
+  String get selectGender;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @coursesYouTeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses You Teach'**
+  String get coursesYouTeach;
+
+  /// No description provided for @courseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter course name'**
+  String get courseHint;
+
+  /// No description provided for @addAtLeastOneCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one course'**
+  String get addAtLeastOneCourse;
+
+  /// No description provided for @fieldsLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These fields cannot be edited'**
+  String get fieldsLockedHint;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @universityId.
+  ///
+  /// In en, this message translates to:
+  /// **'University ID'**
+  String get universityId;
+
+  /// No description provided for @code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get code;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @teacherLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get teacherLabel;
+
+  /// No description provided for @teacherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher Account'**
+  String get teacherAccount;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully'**
+  String get profileUpdated;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update profile'**
+  String get updateFailed;
+
+  /// No description provided for @viewYourEnrolledClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'View your enrolled classes'**
+  String get viewYourEnrolledClasses;
+
+  /// No description provided for @upcomingQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Quiz'**
+  String get upcomingQuiz;
+
+  /// No description provided for @checkYourQuizSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your quiz schedule'**
+  String get checkYourQuizSchedule;
+
+  /// No description provided for @yourEnrolledClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Enrolled Classes'**
+  String get yourEnrolledClasses;
+
+  /// No description provided for @allCoursesInOnePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'All your courses in one place.'**
+  String get allCoursesInOnePlace;
+
+  /// No description provided for @joinNewClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Join New Class'**
+  String get joinNewClass;
+
+  /// No description provided for @noClassesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Classes Yet'**
+  String get noClassesYet;
+
+  /// No description provided for @haveNotJoinedClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not joined any classes yet.'**
+  String get haveNotJoinedClasses;
+
+  /// No description provided for @joinUsingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a class using the code provided by your instructor.'**
+  String get joinUsingCode;
+
+  /// No description provided for @teacherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get teacherName;
+
+  /// No description provided for @sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get sessions;
+
+  /// No description provided for @classDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Class Details'**
+  String get classDetails;
+
+  /// No description provided for @instructor.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructor'**
+  String get instructor;
+
+  /// No description provided for @aboutThisClass.
+  ///
+  /// In en, this message translates to:
+  /// **'About this class'**
+  String get aboutThisClass;
+
+  /// No description provided for @availableQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Quizzes'**
+  String get availableQuizzes;
+
+  /// No description provided for @attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendance;
+
+  /// No description provided for @myAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'My Attendance'**
+  String get myAttendance;
+
+  /// No description provided for @noSessionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get noSessionsYet;
+
+  /// No description provided for @attendedSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'You attended {attended} of {total} sessions'**
+  String attendedSessions(int attended, int total);
+
+  /// No description provided for @present.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get present;
+
+  /// No description provided for @absent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get absent;
+
+  /// No description provided for @enterClassCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Class Code'**
+  String get enterClassCode;
+
+  /// No description provided for @toJoinTheClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code to join the class'**
+  String get toJoinTheClass;
+
+  /// No description provided for @classCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. NCTU-8429'**
+  String get classCodeHint;
+
+  /// No description provided for @enterClassCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the class code'**
+  String get enterClassCodeRequired;
+
+  /// No description provided for @studentCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Code'**
+  String get studentCode;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @signOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out failed. Please try again.'**
+  String get signOutFailed;
+
+  /// No description provided for @signOutConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out?'**
+  String get signOutConfirmation;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @noDataAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get noDataAvailable;
 }
 
 class _AppLocalizationsDelegate

@@ -29,7 +29,7 @@ class QuizTakingRemoteDataSource {
           .doc(studentId);
 
   Stream<List<QuizModel>> watchQuizzes(String classId) {
-    return _quizzes(classId)
+    final source = _quizzes(classId)
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
@@ -37,6 +37,17 @@ class QuizTakingRemoteDataSource {
               .map((d) => QuizModel.fromMap(d.id, classId, d.data()))
               .toList(growable: false),
         );
+
+    return source.transform(
+      StreamTransformer<List<QuizModel>, List<QuizModel>>.fromHandlers(
+        handleError: (error, stackTrace, sink) {
+          sink.addError(
+            error is FirebaseException ? _mapError(error) : error,
+            stackTrace,
+          );
+        },
+      ),
+    );
   }
 
   Stream<QuizSubmissionModel?> watchMySubmission(
@@ -44,11 +55,24 @@ class QuizTakingRemoteDataSource {
     String quizId,
     String studentId,
   ) {
-    return _submissionRef(classId, quizId, studentId).snapshots().map((d) {
+    final source =
+        _submissionRef(classId, quizId, studentId).snapshots().map((d) {
       final data = d.data();
       if (!d.exists || data == null) return null;
       return QuizSubmissionModel.fromMap(data, d.id);
     });
+
+    return source.transform(
+      StreamTransformer<QuizSubmissionModel?, QuizSubmissionModel?>
+          .fromHandlers(
+        handleError: (error, stackTrace, sink) {
+          sink.addError(
+            error is FirebaseException ? _mapError(error) : error,
+            stackTrace,
+          );
+        },
+      ),
+    );
   }
 
   Future<void> submitAnswers({
@@ -116,17 +140,21 @@ class QuizTakingRemoteDataSource {
         code: 'timeout',
       );
     } on FirebaseException catch (e) {
-      switch (e.code) {
-        case 'unavailable':
-          throw NetworkException(code: e.code);
-        case 'permission-denied':
-          throw PermissionException(code: e.code);
-        default:
-          throw ServerException(
-            message: e.message ?? 'Server operation failed',
-            code: e.code,
-          );
-      }
+      throw _mapError(e);
+    }
+  }
+
+  AppException _mapError(FirebaseException e) {
+    switch (e.code) {
+      case 'unavailable':
+        return NetworkException(code: e.code);
+      case 'permission-denied':
+        return PermissionException(code: e.code);
+      default:
+        return ServerException(
+          message: e.message ?? 'Server operation failed',
+          code: e.code,
+        );
     }
   }
 }

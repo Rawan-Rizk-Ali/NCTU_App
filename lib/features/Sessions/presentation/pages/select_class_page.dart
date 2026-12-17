@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
 import 'package:nctu_app/core/constant/app_text_style.dart';
@@ -15,6 +16,8 @@ class SelectClassPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return ChangeNotifierProvider<MyClassesProvider>(
       create: (_) => MyClassesProvider(
         watchMyClasses: WatchMyClassesUseCase(
@@ -22,7 +25,7 @@ class SelectClassPage extends StatelessWidget {
         ),
       ),
       child: Scaffold(
-        backgroundColor: AppColors.screenBackground,
+        backgroundColor: colors.screenBackground,
         body: SafeArea(
           child: Column(
             children: [
@@ -37,20 +40,29 @@ class SelectClassPage extends StatelessWidget {
                         onPressed: () => Navigator.of(context).maybePop(),
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.arrow_back_ios_new_rounded,
                           size: 20,
-                          color: AppColors.primaryText,
+                          color: colors.primaryText,
                         ),
                       ),
                     ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Text('Start Attendance',
-                            style: AppTextStyles.pageTitle),
-                        SizedBox(height: 4),
-                        Text('Choose a class', style: AppTextStyles.greeting),
+                      children: [
+                        Text(
+                          'Start Attendance',
+                          style: AppTextStyles.pageTitle.copyWith(
+                            color: colors.primaryText,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Choose a class',
+                          style: AppTextStyles.greeting.copyWith(
+                            color: colors.secondaryText,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -71,11 +83,15 @@ class _ClassesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Consumer<MyClassesProvider>(
       builder: (context, p, _) {
         if (p.isLoading) {
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.primaryGreen),
+          return Center(
+            child: CircularProgressIndicator(
+              color: colors.primaryGreen,
+            ),
           );
         }
 
@@ -84,12 +100,18 @@ class _ClassesList extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(p.error!, style: AppTextStyles.cardTitle),
+                Text(
+                  p.error!,
+                  style: AppTextStyles.cardTitle.copyWith(
+                    color: colors.primaryText,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: p.retry,
                   style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primaryGreen),
+                    foregroundColor: colors.primaryGreen,
+                  ),
                   child: const Text('Retry'),
                 ),
               ],
@@ -98,10 +120,13 @@ class _ClassesList extends StatelessWidget {
         }
 
         if (p.classes.isEmpty) {
-          return const Center(
+          return Center(
             child: Text(
               'Create a class first to start attendance',
-              style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+              style: TextStyle(
+                fontSize: 14,
+                color: colors.secondaryText,
+              ),
             ),
           );
         }
@@ -112,6 +137,7 @@ class _ClassesList extends StatelessWidget {
           separatorBuilder: (_, __) => const SizedBox(height: 14),
           itemBuilder: (context, i) {
             final item = p.classes[i];
+
             return ClassCard(
               key: ValueKey(item.id),
               name: item.name,

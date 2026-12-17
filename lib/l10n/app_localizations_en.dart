@@ -130,4 +130,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get goodMorning => 'Good Morning';
+
+  @override
+  String get goodAfternoon => 'Good Afternoon';
+
+  @override
+  String get goodEvening => 'Good Evening';
+
+  @override
+  String get pleaseLoginFirst => 'Please login first.';
+
+  @override
+  String get startAttendanceSubtitle => 'Start a new attendance session';
+
+  @override
+  String get quizResultsSubtitle => 'View quiz results';
+
+  @override
+  String get doctorPrefix => 'Dr.';
+
+  @override
+  String get myProfile => 'My Profile';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get unableToLoadProfile => 'Unable to load profile';
+
+  @override
+  String get personalInformation => 'Personal Information';
+
+  @override
+  String get academicInformation => 'Academic Information';
+
+  @override
+  String get myCourses => 'My Courses';
+
+  @override
+  String get noCoursesAvailable => 'No courses available';
+
+  @override
+  String get notProvided => 'Not provided';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get enterFullName => 'Please enter your full name';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get enterPhone => 'Please enter your phone number';
+
+  @override
+  String get enterValidPhone => 'Please enter a valid phone number';
+
+  @override
+  String get department => 'Department';
+
+  @override
+  String get enterDepartment => 'Please enter your department';
+
+  @override
+  String get selectGender => 'Select Gender';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get coursesYouTeach => 'Courses You Teach';
+
+  @override
+  String get courseHint => 'Enter course name';
+
+  @override
+  String get addAtLeastOneCourse => 'Please add at least one course';
+
+  @override
+  String get fieldsLockedHint => 'These fields cannot be edited';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get universityId => 'University ID';
+
+  @override
+  String get code => 'Code';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get teacherLabel => 'Teacher';
+
+  @override
+  String get teacherAccount => 'Teacher Account';
+
+  @override
+  String get profileUpdated => 'Profile updated successfully';
+
+  @override
+  String get updateFailed => 'Failed to update profile';
+
+  @override
+  String get viewYourEnrolledClasses => 'View your enrolled classes';
+
+  @override
+  String get upcomingQuiz => 'Upcoming Quiz';
+
+  @override
+  String get checkYourQuizSchedule => 'Check your quiz schedule';
+
+  @override
+  String get yourEnrolledClasses => 'Your Enrolled Classes';
+
+  @override
+  String get allCoursesInOnePlace => 'All your courses in one place.';
+
+  @override
+  String get joinNewClass => 'Join New Class';
+
+  @override
+  String get noClassesYet => 'No Classes Yet';
+
+  @override
+  String get haveNotJoinedClasses => 'You have not joined any classes yet.';
+
+  @override
+  String get joinUsingCode =>
+      'Join a class using the code provided by your instructor.';
+
+  @override
+  String get teacherName => 'Teacher';
+
+  @override
+  String get sessions => 'Sessions';
+
+  @override
+  String get classDetails => 'Class Details';
+
+  @override
+  String get instructor => 'Instructor';
+
+  @override
+  String get aboutThisClass => 'About this class';
+
+  @override
+  String get availableQuizzes => 'Available Quizzes';
+
+  @override
+  String get attendance => 'Attendance';
+
+  @override
+  String get myAttendance => 'My Attendance';
+
+  @override
+  String get noSessionsYet => 'No sessions yet';
+
+  @override
+  String attendedSessions(int attended, int total) {
+    return 'You attended $attended of $total sessions';
+  }
+
+  @override
+  String get present => 'Present';
+
+  @override
+  String get absent => 'Absent';
+
+  @override
+  String get enterClassCode => 'Enter Class Code';
+
+  @override
+  String get toJoinTheClass => 'Enter the code to join the class';
+
+  @override
+  String get classCodeHint => 'e.g. NCTU-8429';
+
+  @override
+  String get enterClassCodeRequired => 'Please enter the class code';
+
+  @override
+  String get studentCode => 'Student Code';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get signOutFailed => 'Sign out failed. Please try again.';
+
+  @override
+  String get signOutConfirmation => 'Are you sure you want to sign out?';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get noDataAvailable => 'No data available';
 }

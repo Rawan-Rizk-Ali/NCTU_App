@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
-import 'package:nctu_app/core/constant/app_strings.dart';
 import 'package:nctu_app/core/routes/app_routes.dart';
+import 'package:nctu_app/l10n/app_localizations.dart';
 
 import 'package:nctu_app/features/Class%20Management/data/data_sources/classes_remote_data_source.dart';
 import 'package:nctu_app/features/Class%20Management/data/repositories_impl/classes_repository_impl.dart';
@@ -70,13 +70,14 @@ class _JoinClassViewState extends State<_JoinClassView> {
         arguments: classEntity,
       );
     } else {
+      final l10n = AppLocalizations.of(context)!;
+
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
             content: Text(
-              provider.errorMessage ??
-                  AppStrings.somethingWentWrong,
+              provider.errorMessage ?? l10n.somethingWentWrong,
             ),
           ),
         );
@@ -85,19 +86,19 @@ class _JoinClassViewState extends State<_JoinClassView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     final isLoading =
         context.watch<JoinClassProvider>().isLoading;
 
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
-
+      backgroundColor: colors.screenBackground,
       body: SafeArea(
         child: Stack(
           children: [
-            // Background Decorations
             const _JoinClassDecorations(),
 
-            // Main Content
             SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 28,
@@ -107,54 +108,49 @@ class _JoinClassViewState extends State<_JoinClassView> {
               ),
               child: Column(
                 children: [
-                  // App Bar
                   _buildAppBar(context),
 
                   const SizedBox(height: 38),
 
-                  // Graduation Icon
                   Center(
-                    child: _buildGraduationIcon(),
+                    child: _buildGraduationIcon(context),
                   ),
 
                   const SizedBox(height: 12),
 
-                  // Title
-                  const Text(
-                    AppStrings.enterClassCode,
+                  Text(
+                    l10n.enterClassCode,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primaryText,
+                      color: colors.primaryText,
                     ),
                   ),
 
                   const SizedBox(height: 5),
 
-                  // Subtitle
-                  const Text(
-                    AppStrings.toJoinTheClass,
+                  Text(
+                    l10n.toJoinTheClass,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
-                      color: AppColors.secondaryText,
+                      color: colors.secondaryText,
                     ),
                   ),
 
                   const SizedBox(height: 25),
 
-                  // Class Code Form
                   Form(
                     key: _formKey,
                     child: Column(
                       children: [
-                        _buildClassCodeField(),
+                        _buildClassCodeField(context),
 
                         const SizedBox(height: 18),
 
-                        _buildJoinButton(isLoading),
+                        _buildJoinButton(isLoading, context),
                       ],
                     ),
                   ),
@@ -169,6 +165,9 @@ class _JoinClassViewState extends State<_JoinClassView> {
 
   // Custom App Bar
   Widget _buildAppBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return SizedBox(
       height: 42,
       child: Stack(
@@ -179,24 +178,24 @@ class _JoinClassViewState extends State<_JoinClassView> {
             child: InkWell(
               onTap: () => Navigator.pop(context),
               borderRadius: BorderRadius.circular(30),
-              child: const SizedBox(
+              child: SizedBox(
                 width: 36,
                 height: 42,
                 child: Icon(
                   Icons.arrow_back_ios_new_rounded,
                   size: 20,
-                  color: AppColors.primaryText,
+                  color: colors.primaryText,
                 ),
               ),
             ),
           ),
 
-          const Text(
-            AppStrings.joinClass,
+          Text(
+            l10n.joinClass,
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
+              color: colors.primaryText,
             ),
           ),
         ],
@@ -205,7 +204,9 @@ class _JoinClassViewState extends State<_JoinClassView> {
   }
 
   // Graduation Icon
-  Widget _buildGraduationIcon() {
+  Widget _buildGraduationIcon(BuildContext context) {
+    final colors = context.colors;
+
     return SizedBox(
       width: 175,
       height: 165,
@@ -216,14 +217,14 @@ class _JoinClassViewState extends State<_JoinClassView> {
           Container(
             width: 145,
             height: 145,
-            decoration: const BoxDecoration(
-              color: AppColors.iconBackground,
+            decoration: BoxDecoration(
+              color: colors.iconBackground,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.school_rounded,
               size: 90,
-              color: AppColors.primaryGreen,
+              color: colors.primaryGreen,
             ),
           ),
 
@@ -237,7 +238,7 @@ class _JoinClassViewState extends State<_JoinClassView> {
                 width: 4,
                 height: 16,
                 decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.65),
+                  color: colors.success.withOpacity(0.65),
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -253,7 +254,7 @@ class _JoinClassViewState extends State<_JoinClassView> {
                 width: 4,
                 height: 14,
                 decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.55),
+                  color: colors.success.withOpacity(0.55),
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -269,7 +270,7 @@ class _JoinClassViewState extends State<_JoinClassView> {
                 width: 4,
                 height: 11,
                 decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.5),
+                  color: colors.success.withOpacity(0.5),
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -281,7 +282,10 @@ class _JoinClassViewState extends State<_JoinClassView> {
   }
 
   // Class Code Input
-  Widget _buildClassCodeField() {
+  Widget _buildClassCodeField(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Container(
       constraints: const BoxConstraints(
         minHeight: 53,
@@ -290,15 +294,15 @@ class _JoinClassViewState extends State<_JoinClassView> {
         horizontal: 15,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: AppColors.neutral.withOpacity(0.65),
+          color: colors.neutral.withOpacity(0.65),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryText.withOpacity(0.025),
+            color: colors.primaryText.withOpacity(0.025),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -306,10 +310,10 @@ class _JoinClassViewState extends State<_JoinClassView> {
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.lock_outline_rounded,
             size: 22,
-            color: AppColors.primaryGreen,
+            color: colors.primaryGreen,
           ),
 
           const SizedBox(width: 12),
@@ -320,15 +324,15 @@ class _JoinClassViewState extends State<_JoinClassView> {
               textCapitalization: TextCapitalization.characters,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _joinClass(),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
-                color: AppColors.primaryText,
+                color: colors.primaryText,
               ),
-              decoration: const InputDecoration(
-                hintText: AppStrings.classCodeHint,
+              decoration: InputDecoration(
+                hintText: l10n.classCodeHint,
                 hintStyle: TextStyle(
                   fontSize: 14,
-                  color: AppColors.secondaryText,
+                  color: colors.secondaryText,
                 ),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -340,7 +344,7 @@ class _JoinClassViewState extends State<_JoinClassView> {
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return AppStrings.enterClassCodeRequired;
+                  return l10n.enterClassCodeRequired;
                 }
                 return null;
               },
@@ -352,37 +356,40 @@ class _JoinClassViewState extends State<_JoinClassView> {
   }
 
   // Join Button
-  Widget _buildJoinButton(bool isLoading) {
+  Widget _buildJoinButton(bool isLoading, BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return SizedBox(
       width: double.infinity,
       height: 49,
       child: ElevatedButton(
         onPressed: isLoading ? null : _joinClass,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryGreen,
+          backgroundColor: colors.primaryGreen,
           disabledBackgroundColor:
-              AppColors.primaryGreen.withOpacity(0.65),
-          foregroundColor: AppColors.surface,
+              colors.primaryGreen.withOpacity(0.65),
+          foregroundColor: colors.surface,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
         ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.onPrimary,
+                  color: colors.onPrimary,
                 ),
               )
-            : const Text(
-                AppStrings.join,
+            : Text(
+                l10n.join,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.surface,
+                  color: colors.surface,
                 ),
               ),
       ),
@@ -396,6 +403,8 @@ class _JoinClassDecorations extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return IgnorePointer(
       child: Stack(
         children: [
@@ -408,7 +417,7 @@ class _JoinClassDecorations extends StatelessWidget {
               child: Icon(
                 Icons.eco_rounded,
                 size: 82,
-                color: AppColors.secondaryText.withOpacity(0.12),
+                color: colors.secondaryText.withOpacity(0.12),
               ),
             ),
           ),
@@ -422,7 +431,7 @@ class _JoinClassDecorations extends StatelessWidget {
               child: Icon(
                 Icons.eco_rounded,
                 size: 78,
-                color: AppColors.secondaryText.withOpacity(0.14),
+                color: colors.secondaryText.withOpacity(0.14),
               ),
             ),
           ),

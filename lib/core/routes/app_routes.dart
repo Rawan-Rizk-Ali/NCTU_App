@@ -1,4 +1,3 @@
-
 abstract final class AppRoutes {
   static const String SplashScreen = '/splash';
   static const String LoginScreen = '/login';
@@ -26,4 +25,15 @@ abstract final class AppRoutes {
   static const String selectClass = '/select-class';
   static const String attendanceHistory = '/attendance-history';
   static const String createQuiz = '/create-quiz';
+  static const String ResultQuiz = '/result-quiz';
+
+  // Attendance (teacher)
+  static const String startAttendance = '/start-attendance';
+  static const String liveSession = '/live-session';
+  static const String attendanceResults = '/attendance-results';
+
+  // Student quiz flow
+  static const String studentQuizzes = '/student-quizzes';
+  static const String quizTake = '/quiz-take';
+  static const String quizResult = '/quiz-result';
 }

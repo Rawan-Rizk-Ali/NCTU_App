@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'package:nctu_app/core/constant/app_color.dart';
 import 'package:nctu_app/core/routes/app_routes.dart';
+import 'package:nctu_app/l10n/app_localizations.dart';
 
 import 'package:nctu_app/features/Class%20Management/domain/entities/class_entity.dart';
 
@@ -26,20 +27,23 @@ class _StudentClassesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
 
       appBar: AppBar(
-        backgroundColor: AppColors.screenBackground,
+        backgroundColor: colors.screenBackground,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(
-          color: AppColors.primaryText,
+        iconTheme: IconThemeData(
+          color: colors.primaryText,
         ),
-        title: const Text(
-          'My Classes',
+        title: Text(
+          l10n.myClasses,
           style: TextStyle(
-            color: AppColors.primaryText,
+            color: colors.primaryText,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
@@ -49,9 +53,9 @@ class _StudentClassesView extends StatelessWidget {
       body: Consumer<StudentClassesProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(
-                color: AppColors.primaryGreen,
+                color: colors.primaryGreen,
               ),
             );
           }
@@ -61,7 +65,7 @@ class _StudentClassesView extends StatelessWidget {
           }
 
           return RefreshIndicator(
-            color: AppColors.primaryGreen,
+            color: colors.primaryGreen,
             onRefresh: provider.refresh,
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -72,10 +76,10 @@ class _StudentClassesView extends StatelessWidget {
                 100,
               ),
               children: [
-                const Text(
-                  'Your Enrolled Classes',
+                Text(
+                  l10n.yourEnrolledClasses,
                   style: TextStyle(
-                    color: AppColors.primaryText,
+                    color: colors.primaryText,
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                   ),
@@ -83,10 +87,10 @@ class _StudentClassesView extends StatelessWidget {
 
                 const SizedBox(height: 6),
 
-                const Text(
-                  'All your courses in one place.',
+                Text(
+                  l10n.allCoursesInOnePlace,
                   style: TextStyle(
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                     fontSize: 13,
                   ),
                 ),
@@ -124,11 +128,11 @@ class _StudentClassesView extends StatelessWidget {
             AppRoutes.joinClass,
           );
         },
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: AppColors.surface,
+        backgroundColor: colors.primaryGreen,
+        foregroundColor: colors.onPrimary,
         elevation: 2,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Join New Class'),
+        label: Text(l10n.joinNewClass),
       ),
     );
   }
@@ -137,33 +141,40 @@ class _StudentClassesView extends StatelessWidget {
     BuildContext context,
     StudentClassesProvider provider,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(25),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.cloud_off_outlined,
               size: 48,
-              color: AppColors.secondaryText,
+              color: colors.secondaryText,
             ),
+
             const SizedBox(height: 15),
+
             Text(
               provider.errorMessage!,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.primaryText,
+              style: TextStyle(
+                color: colors.primaryText,
               ),
             ),
+
             const SizedBox(height: 18),
+
             ElevatedButton(
               onPressed: provider.refresh,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryGreen,
-                foregroundColor: AppColors.surface,
+                backgroundColor: colors.primaryGreen,
+                foregroundColor: colors.onPrimary,
               ),
-              child: const Text('Try Again'),
+              child: Text(l10n.retry),
             ),
           ],
         ),
@@ -177,6 +188,9 @@ class _EmptyClassesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 65),
       child: Column(
@@ -184,47 +198,47 @@ class _EmptyClassesView extends StatelessWidget {
           Container(
             width: 105,
             height: 105,
-            decoration: const BoxDecoration(
-              color: AppColors.iconBackground,
+            decoration: BoxDecoration(
+              color: colors.iconBackground,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.school_outlined,
               size: 55,
-              color: AppColors.primaryGreen,
+              color: colors.primaryGreen,
             ),
           ),
 
           const SizedBox(height: 22),
 
-          const Text(
-            'No Classes Yet',
+          Text(
+            l10n.noClassesYet,
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
+              color: colors.primaryText,
             ),
           ),
 
           const SizedBox(height: 9),
 
-          const Text(
-            'You have not joined any classes yet.',
+          Text(
+            l10n.haveNotJoinedClasses,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13,
-              color: AppColors.secondaryText,
+              color: colors.secondaryText,
             ),
           ),
 
           const SizedBox(height: 6),
 
-          const Text(
-            'Join a class using the code provided by your doctor.',
+          Text(
+            l10n.joinUsingCode,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.secondaryText,
+              color: colors.secondaryText,
             ),
           ),
         ],
@@ -244,8 +258,11 @@ class _ClassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = context.colors;
+
     return Material(
-      color: AppColors.surface,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -255,11 +272,11 @@ class _ClassCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: AppColors.neutral.withOpacity(0.45),
+              color: colors.neutral.withOpacity(0.45),
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primaryText.withOpacity(0.035),
+                color: colors.primaryText.withOpacity(0.035),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -274,22 +291,22 @@ class _ClassCard extends StatelessWidget {
                     width: 49,
                     height: 49,
                     decoration: BoxDecoration(
-                      color: AppColors.iconBackground,
+                      color: colors.iconBackground,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.menu_book_rounded,
-                      color: AppColors.primaryGreen,
+                      color: colors.primaryGreen,
                       size: 26,
                     ),
                   ),
 
                   const Spacer(),
 
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 15,
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                   ),
                 ],
               ),
@@ -298,8 +315,8 @@ class _ClassCard extends StatelessWidget {
 
               Text(
                 classEntity.name,
-                style: const TextStyle(
-                  color: AppColors.primaryText,
+                style: TextStyle(
+                  color: colors.primaryText,
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
                 ),
@@ -309,8 +326,8 @@ class _ClassCard extends StatelessWidget {
 
               Text(
                 classEntity.level,
-                style: const TextStyle(
-                  color: AppColors.secondaryText,
+                style: TextStyle(
+                  color: colors.secondaryText,
                   fontSize: 13,
                 ),
               ),
@@ -318,7 +335,7 @@ class _ClassCard extends StatelessWidget {
               const SizedBox(height: 14),
 
               Divider(
-                color: AppColors.neutral.withOpacity(0.45),
+                color: colors.neutral.withOpacity(0.45),
                 height: 1,
               ),
 
@@ -326,10 +343,10 @@ class _ClassCard extends StatelessWidget {
 
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.person_outline_rounded,
                     size: 17,
-                    color: AppColors.primaryGreen,
+                    color: colors.primaryGreen,
                   ),
 
                   const SizedBox(width: 6),
@@ -337,19 +354,19 @@ class _ClassCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       classEntity.teacherName.isEmpty
-                          ? 'Teacher'
+                          ? l10n.teacherName
                           : classEntity.teacherName,
-                      style: const TextStyle(
-                        color: AppColors.secondaryText,
+                      style: TextStyle(
+                        color: colors.secondaryText,
                         fontSize: 12,
                       ),
                     ),
                   ),
 
                   Text(
-                    '${classEntity.sessionsCount} Sessions',
-                    style: const TextStyle(
-                      color: AppColors.secondaryText,
+                    '${classEntity.sessionsCount} ${l10n.sessions}',
+                    style: TextStyle(
+                      color: colors.secondaryText,
                       fontSize: 12,
                     ),
                   ),

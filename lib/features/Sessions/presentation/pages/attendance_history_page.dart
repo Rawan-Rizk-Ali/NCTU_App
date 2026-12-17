@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/features/Attendance/presentation/pages/attendance_result_page.dart';
 import 'package:provider/provider.dart';
@@ -68,7 +69,8 @@ class _AttendanceHistoryView extends StatefulWidget {
   const _AttendanceHistoryView();
 
   @override
-  State<_AttendanceHistoryView> createState() => _AttendanceHistoryViewState();
+  State<_AttendanceHistoryView> createState() =>
+      _AttendanceHistoryViewState();
 }
 
 class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
@@ -83,6 +85,7 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final provider = context.watch<AttendanceHistoryProvider>();
 
     final classes = provider.classes;
@@ -101,16 +104,16 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
       body: SafeArea(
         child: Column(
           children: [
             _buildHeader(context),
             Expanded(
               child: provider.isLoading
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryGreen,
+                        color: colors.primaryGreen,
                         strokeWidth: 2.5,
                       ),
                     )
@@ -121,7 +124,10 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
                           subtitle: provider.error!,
                         )
                       : classId == null
-                          ? _ClassChooser(classes: classes, onSelect: pick)
+                          ? _ClassChooser(
+                              classes: classes,
+                              onSelect: pick,
+                            )
                           : ListView(
                               padding:
                                   const EdgeInsets.fromLTRB(18, 4, 18, 28),
@@ -143,7 +149,9 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
                                 const SizedBox(height: 18),
 
                                 const _StepLabel(
-                                    number: '1', text: 'Pick a day'),
+                                  number: '1',
+                                  text: 'Pick a day',
+                                ),
                                 const SizedBox(height: 9),
                                 _MiniCalendar(
                                   month: _visibleMonth,
@@ -176,8 +184,7 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
                                       padding:
                                           const EdgeInsets.only(bottom: 12),
                                       child: _SessionCard(
-                                        key: ValueKey(
-                                            '${s.classId}_${s.id}'),
+                                        key: ValueKey('${s.classId}_${s.id}'),
                                         session: s,
                                         provider: provider,
                                       ),
@@ -193,35 +200,37 @@ class _AttendanceHistoryViewState extends State<_AttendanceHistoryView> {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final colors = context.colors;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 8, 18, 12),
       child: Row(
         children: [
           IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: AppColors.primaryText,
+              color: colors.primaryText,
               size: 17,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Attendance History',
                   style: TextStyle(
-                    color: AppColors.primaryText,
+                    color: colors.primaryText,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
                   'See who showed up 🌿',
                   style: TextStyle(
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                     fontSize: 11,
                   ),
                 ),
@@ -244,6 +253,8 @@ class _StepLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Row(
       children: [
         Container(
@@ -251,13 +262,13 @@ class _StepLabel extends StatelessWidget {
           height: 18,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.primaryGreen.withOpacity(0.12),
+            color: colors.primaryGreen.withOpacity(0.12),
             shape: BoxShape.circle,
           ),
           child: Text(
             number,
-            style: const TextStyle(
-              color: AppColors.primaryGreen,
+            style: TextStyle(
+              color: colors.primaryGreen,
               fontSize: 10,
               fontWeight: FontWeight.w700,
             ),
@@ -267,8 +278,8 @@ class _StepLabel extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: AppColors.primaryText,
+            style: TextStyle(
+              color: colors.primaryText,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
@@ -279,16 +290,21 @@ class _StepLabel extends StatelessWidget {
   }
 }
 
-// ───────────────────────── Class chooser (centered) ─────────────────────────
+// ───────────────────────── Class chooser ─────────────────────────
 
 class _ClassChooser extends StatelessWidget {
   final List<HistoryClassOption> classes;
   final ValueChanged<String> onSelect;
 
-  const _ClassChooser({required this.classes, required this.onSelect});
+  const _ClassChooser({
+    required this.classes,
+    required this.onSelect,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     if (classes.isEmpty) {
       return const _MessageState(
         emoji: '🐥',
@@ -308,25 +324,25 @@ class _ClassChooser extends StatelessWidget {
               height: 60,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.primaryGreen.withOpacity(0.08),
+                color: colors.primaryGreen.withOpacity(0.08),
                 shape: BoxShape.circle,
               ),
               child: const Text('🐣', style: TextStyle(fontSize: 28)),
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Choose a class',
               style: TextStyle(
-                color: AppColors.primaryText,
+                color: colors.primaryText,
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Then a tiny calendar will pop up',
               style: TextStyle(
-                color: AppColors.secondaryText,
+                color: colors.secondaryText,
                 fontSize: 11,
               ),
             ),
@@ -364,6 +380,8 @@ class _ClassChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -371,22 +389,22 @@ class _ClassChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primaryGreen.withOpacity(0.12)
-              : AppColors.surface,
+              ? colors.primaryGreen.withOpacity(0.12)
+              : colors.surface,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: selected
-                ? AppColors.primaryGreen.withOpacity(0.55)
-                : AppColors.neutral.withOpacity(0.6),
+                ? colors.primaryGreen.withOpacity(0.55)
+                : colors.neutral.withOpacity(0.6),
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.menu_book_rounded,
               size: 13,
-              color: AppColors.primaryGreen,
+              color: colors.primaryGreen,
             ),
             const SizedBox(width: 6),
             Text(
@@ -395,8 +413,8 @@ class _ClassChip extends StatelessWidget {
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 color: selected
-                    ? AppColors.primaryGreen
-                    : AppColors.primaryText,
+                    ? colors.primaryGreen
+                    : colors.primaryText,
               ),
             ),
           ],
@@ -425,11 +443,13 @@ class _MiniCalendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
     final first = DateTime(month.year, month.month, 1);
-    final leading = first.weekday % 7; // Sunday-first
+    final leading = first.weekday % 7;
     final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
     final totalCells = ((leading + daysInMonth) / 7).ceil() * 7;
 
@@ -466,12 +486,12 @@ class _MiniCalendar extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.primaryGreen.withOpacity(0.16)
+                            ? colors.primaryGreen.withOpacity(0.16)
                             : null,
                         borderRadius: BorderRadius.circular(10),
                         border: isToday && !isSelected
                             ? Border.all(
-                                color: AppColors.primaryGreen.withOpacity(0.6),
+                                color: colors.primaryGreen.withOpacity(0.6),
                                 width: 1,
                               )
                             : null,
@@ -487,11 +507,10 @@ class _MiniCalendar extends StatelessWidget {
                                   ? FontWeight.w700
                                   : FontWeight.w500,
                               color: isSelected
-                                  ? AppColors.primaryGreen
+                                  ? colors.primaryGreen
                                   : isFuture
-                                      ? AppColors.secondaryText
-                                          .withOpacity(0.35)
-                                      : AppColors.primaryText,
+                                      ? colors.secondaryText.withOpacity(0.35)
+                                      : colors.primaryText,
                             ),
                           ),
                           if (hasSession)
@@ -500,8 +519,8 @@ class _MiniCalendar extends StatelessWidget {
                               child: Container(
                                 width: 3.5,
                                 height: 3.5,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primaryGreen,
+                                decoration: BoxDecoration(
+                                  color: colors.primaryGreen,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -521,12 +540,12 @@ class _MiniCalendar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.neutral.withOpacity(0.6)),
+        border: Border.all(color: colors.neutral.withOpacity(0.6)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryGreen.withOpacity(0.03),
+            color: colors.primaryGreen.withOpacity(0.03),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -547,8 +566,8 @@ class _MiniCalendar extends StatelessWidget {
                 child: Text(
                   '${_months[month.month - 1]} ${month.year}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColors.primaryText,
+                  style: TextStyle(
+                    color: colors.primaryText,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
@@ -576,7 +595,7 @@ class _MiniCalendar extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.secondaryText.withOpacity(0.7),
+                          color: colors.secondaryText.withOpacity(0.7),
                         ),
                       ),
                     ),
@@ -606,21 +625,23 @@ class _NavBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return GestureDetector(
       onTap: enabled ? onTap : null,
       child: Container(
         width: 26,
         height: 26,
         decoration: BoxDecoration(
-          color: AppColors.primaryGreen.withOpacity(enabled ? 0.1 : 0.04),
+          color: colors.primaryGreen.withOpacity(enabled ? 0.1 : 0.04),
           shape: BoxShape.circle,
         ),
         child: Icon(
           icon,
           size: 18,
           color: enabled
-              ? AppColors.primaryGreen
-              : AppColors.secondaryText.withOpacity(0.3),
+              ? colors.primaryGreen
+              : colors.secondaryText.withOpacity(0.3),
         ),
       ),
     );
@@ -647,6 +668,7 @@ class _SessionCardState extends State<_SessionCard> {
   @override
   void initState() {
     super.initState();
+
     // Load students' attendance automatically
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.provider.loadSessionDetails(widget.session);
@@ -655,6 +677,7 @@ class _SessionCardState extends State<_SessionCard> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final session = widget.session;
     final provider = widget.provider;
 
@@ -663,7 +686,7 @@ class _SessionCardState extends State<_SessionCard> {
     final statusLabel =
         isCompleted ? 'Completed' : (isActive ? 'Active' : 'Ended');
     final statusColor =
-        isActive ? AppColors.primaryGreen : AppColors.secondaryText;
+        isActive ? colors.primaryGreen : colors.secondaryText;
 
     final summary = provider.summaryFor(session);
     final isLoading = provider.isLoadingDetails(session);
@@ -672,9 +695,9 @@ class _SessionCardState extends State<_SessionCard> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.neutral.withOpacity(0.6)),
+        border: Border.all(color: colors.neutral.withOpacity(0.6)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -686,12 +709,12 @@ class _SessionCardState extends State<_SessionCard> {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryGreen.withOpacity(0.1),
+                  color: colors.primaryGreen.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.menu_book_rounded,
-                  color: AppColors.primaryGreen,
+                  color: colors.primaryGreen,
                   size: 18,
                 ),
               ),
@@ -704,8 +727,8 @@ class _SessionCardState extends State<_SessionCard> {
                       session.className,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.primaryText,
+                      style: TextStyle(
+                        color: colors.primaryText,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
                       ),
@@ -713,8 +736,8 @@ class _SessionCardState extends State<_SessionCard> {
                     const SizedBox(height: 2),
                     Text(
                       '${_formatTime(session.startedAt)} · ${session.modeLabel}',
-                      style: const TextStyle(
-                        color: AppColors.secondaryText,
+                      style: TextStyle(
+                        color: colors.secondaryText,
                         fontSize: 10.5,
                       ),
                     ),
@@ -764,34 +787,34 @@ class _SessionCardState extends State<_SessionCard> {
               child: Text(
                 error,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.danger,
+                style: TextStyle(
+                  color: colors.danger,
                   fontSize: 11,
                 ),
               ),
             )
           else if (isLoading || summary == null)
-            const Padding(
-              padding: EdgeInsets.all(18),
+            Padding(
+              padding: const EdgeInsets.all(18),
               child: Center(
                 child: SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    color: AppColors.primaryGreen,
+                    color: colors.primaryGreen,
                     strokeWidth: 2.2,
                   ),
                 ),
               ),
             )
           else if (summary.records.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(12),
+            Padding(
+              padding: const EdgeInsets.all(12),
               child: Center(
                 child: Text(
                   'No enrolled students in this class 🐥',
                   style: TextStyle(
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                     fontSize: 11.5,
                   ),
                 ),
@@ -818,21 +841,21 @@ class _SessionCardState extends State<_SessionCard> {
                 ),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(
-                    color: AppColors.primaryGreen.withOpacity(0.4),
+                    color: colors.primaryGreen.withOpacity(0.4),
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                icon: const Icon(
+                icon: Icon(
                   Icons.assignment_turned_in_outlined,
                   size: 16,
-                  color: AppColors.primaryGreen,
+                  color: colors.primaryGreen,
                 ),
-                label: const Text(
+                label: Text(
                   'Full result & Excel',
                   style: TextStyle(
-                    color: AppColors.primaryGreen,
+                    color: colors.primaryGreen,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -851,7 +874,8 @@ class _SessionCardState extends State<_SessionCard> {
                 crossAxisSpacing: 6,
                 childAspectRatio: 0.78,
               ),
-              itemBuilder: (_, i) => _StudentTile(record: summary.records[i]),
+              itemBuilder: (_, i) =>
+                  _StudentTile(record: summary.records[i]),
             ),
           ],
         ],
@@ -864,25 +888,30 @@ class _MetaChip extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _MetaChip({required this.icon, required this.text});
+  const _MetaChip({
+    required this.icon,
+    required this.text,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: AppColors.screenBackground,
+        color: colors.screenBackground,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: AppColors.primaryGreen),
+          Icon(icon, size: 12, color: colors.primaryGreen),
           const SizedBox(width: 4),
           Text(
             text,
-            style: const TextStyle(
-              color: AppColors.secondaryText,
+            style: TextStyle(
+              color: colors.secondaryText,
               fontSize: 10,
               fontWeight: FontWeight.w500,
             ),
@@ -902,22 +931,30 @@ class _CountsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     final items = <Widget>[
       _CountPill(
-          label: 'Present',
-          count: summary.present,
-          color: AppColors.primaryGreen),
+        label: 'Present',
+        count: summary.present,
+        color: colors.primaryGreen,
+      ),
       _CountPill(
-          label: 'Absent', count: summary.absent, color: AppColors.danger),
+        label: 'Absent',
+        count: summary.absent,
+        color: colors.danger,
+      ),
       _CountPill(
-          label: 'Rejected',
-          count: summary.rejected,
-          color: Colors.orange.shade700),
+        label: 'Rejected',
+        count: summary.rejected,
+        color: Colors.orange.shade700,
+      ),
       if (summary.notCheckedIn > 0)
         _CountPill(
-            label: 'Pending',
-            count: summary.notCheckedIn,
-            color: AppColors.secondaryText),
+          label: 'Pending',
+          count: summary.notCheckedIn,
+          color: colors.secondaryText,
+        ),
     ];
 
     return Row(
@@ -993,16 +1030,18 @@ class _StudentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     Color color;
     IconData badge;
 
     switch (record.state) {
       case StudentAttendanceState.present:
-        color = AppColors.primaryGreen;
+        color = colors.primaryGreen;
         badge = Icons.check_rounded;
         break;
       case StudentAttendanceState.absent:
-        color = AppColors.danger;
+        color = colors.danger;
         badge = Icons.close_rounded;
         break;
       case StudentAttendanceState.rejected:
@@ -1010,7 +1049,7 @@ class _StudentTile extends StatelessWidget {
         badge = Icons.location_off_rounded;
         break;
       case StudentAttendanceState.notCheckedIn:
-        color = AppColors.secondaryText;
+        color = colors.secondaryText;
         badge = Icons.more_horiz_rounded;
         break;
     }
@@ -1074,9 +1113,16 @@ class _StudentTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: color,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.surface, width: 2),
+                    border: Border.all(
+                      color: colors.surface,
+                      width: 2,
+                    ),
                   ),
-                  child: Icon(badge, size: 10, color: AppColors.surface),
+                  child: Icon(
+                    badge,
+                    size: 10,
+                    color: colors.surface,
+                  ),
                 ),
               ),
             ],
@@ -1088,8 +1134,8 @@ class _StudentTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: AppColors.primaryText,
+          style: TextStyle(
+            color: colors.primaryText,
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
           ),
@@ -1116,6 +1162,8 @@ class _MessageState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1124,17 +1172,20 @@ class _MessageState extends StatelessWidget {
           height: 56,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.primaryGreen.withOpacity(0.08),
+            color: colors.primaryGreen.withOpacity(0.08),
             shape: BoxShape.circle,
           ),
-          child: Text(emoji, style: const TextStyle(fontSize: 26)),
+          child: Text(
+            emoji,
+            style: const TextStyle(fontSize: 26),
+          ),
         ),
         const SizedBox(height: 10),
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: AppColors.primaryText,
+          style: TextStyle(
+            color: colors.primaryText,
             fontSize: 13,
             fontWeight: FontWeight.w700,
           ),
@@ -1143,8 +1194,8 @@ class _MessageState extends StatelessWidget {
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: AppColors.secondaryText,
+          style: TextStyle(
+            color: colors.secondaryText,
             fontSize: 11,
             height: 1.4,
           ),

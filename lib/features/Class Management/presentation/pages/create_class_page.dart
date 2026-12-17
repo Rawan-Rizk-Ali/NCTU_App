@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
 import 'package:nctu_app/core/constant/app_strings.dart';
@@ -73,8 +74,10 @@ class _CreateClassViewState extends State<_CreateClassView> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Scaffold(
-      backgroundColor: AppColors.screenBackground,
+      backgroundColor: colors.screenBackground,
       body: SafeArea(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -91,12 +94,19 @@ class _CreateClassViewState extends State<_CreateClassView> {
                     onPressed: () => Navigator.of(context).maybePop(),
                     padding: EdgeInsets.zero,
                     alignment: Alignment.centerLeft,
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                        size: 20, color: AppColors.primaryText),
+                    icon: Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 20,
+                      color: colors.primaryText,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(AppStrings.createNewClass,
-                      style: AppTextStyles.pageTitle),
+                  Text(
+                    AppStrings.createNewClass,
+                    style: AppTextStyles.pageTitle.copyWith(
+                      color: colors.primaryText,
+                    ),
+                  ),
                   const SizedBox(height: 28),
                   ClassFormField(
                     label: AppStrings.className,
@@ -134,11 +144,13 @@ class _CreateClassViewState extends State<_CreateClassView> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Center(
+                  Center(
                     child: Text(
                       AppStrings.joinCodeWillBeGenerated,
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.footnote,
+                      style: AppTextStyles.footnote.copyWith(
+                        color: colors.secondaryText,
+                      ),
                     ),
                   ),
                 ],

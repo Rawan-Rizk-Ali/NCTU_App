@@ -130,4 +130,228 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'تلقائي';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get goodAfternoon => 'مساء الخير';
+
+  @override
+  String get goodEvening => 'مساء الخير';
+
+  @override
+  String get pleaseLoginFirst => 'من فضلك سجّل الدخول أولاً';
+
+  @override
+  String get startAttendanceSubtitle => 'ابدأ جلسة حضور جديدة';
+
+  @override
+  String get quizResultsSubtitle => 'عرض نتائج الاختبارات';
+
+  @override
+  String get doctorPrefix => 'د.';
+
+  @override
+  String get myProfile => 'ملفي الشخصي';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get unableToLoadProfile => 'تعذر تحميل الملف الشخصي';
+
+  @override
+  String get personalInformation => 'المعلومات الشخصية';
+
+  @override
+  String get academicInformation => 'المعلومات الأكاديمية';
+
+  @override
+  String get myCourses => 'المواد التي أدرسها';
+
+  @override
+  String get noCoursesAvailable => 'لا توجد مواد متاحة';
+
+  @override
+  String get notProvided => 'غير متوفر';
+
+  @override
+  String get fullName => 'الاسم بالكامل';
+
+  @override
+  String get enterFullName => 'من فضلك أدخل الاسم بالكامل';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get enterPhone => 'من فضلك أدخل رقم الهاتف';
+
+  @override
+  String get enterValidPhone => 'من فضلك أدخل رقم هاتف صحيح';
+
+  @override
+  String get department => 'القسم';
+
+  @override
+  String get enterDepartment => 'من فضلك أدخل القسم';
+
+  @override
+  String get selectGender => 'اختر النوع';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'أنثى';
+
+  @override
+  String get coursesYouTeach => 'المواد التي تدرسها';
+
+  @override
+  String get courseHint => 'اكتب اسم المادة';
+
+  @override
+  String get addAtLeastOneCourse => 'أضف مادة واحدة على الأقل';
+
+  @override
+  String get fieldsLockedHint => 'هذه البيانات لا يمكن تعديلها';
+
+  @override
+  String get emailAddress => 'البريد الإلكتروني';
+
+  @override
+  String get universityId => 'الرقم الجامعي';
+
+  @override
+  String get code => 'الكود';
+
+  @override
+  String get gender => 'النوع';
+
+  @override
+  String get teacherLabel => 'المدرس';
+
+  @override
+  String get teacherAccount => 'حساب المدرس';
+
+  @override
+  String get profileUpdated => 'تم تحديث الملف الشخصي بنجاح';
+
+  @override
+  String get updateFailed => 'فشل تحديث البيانات';
+
+  @override
+  String get viewYourEnrolledClasses => 'عرض الكلاسات المسجل بها';
+
+  @override
+  String get upcomingQuiz => 'الاختبارات القادمة';
+
+  @override
+  String get checkYourQuizSchedule => 'اطّلع على جدول اختباراتك';
+
+  @override
+  String get yourEnrolledClasses => 'الكلاسات المسجل بها';
+
+  @override
+  String get allCoursesInOnePlace => 'كل موادك الدراسية في مكان واحد.';
+
+  @override
+  String get joinNewClass => 'الانضمام إلى كلاس جديد';
+
+  @override
+  String get noClassesYet => 'لا توجد كلاسات حتى الآن';
+
+  @override
+  String get haveNotJoinedClasses => 'لم تنضم إلى أي كلاس حتى الآن.';
+
+  @override
+  String get joinUsingCode => 'انضم إلى كلاس باستخدام الكود الذي يوفره المدرس.';
+
+  @override
+  String get teacherName => 'المدرس';
+
+  @override
+  String get sessions => 'جلسات';
+
+  @override
+  String get classDetails => 'تفاصيل الكلاس';
+
+  @override
+  String get instructor => 'المحاضر';
+
+  @override
+  String get aboutThisClass => 'عن الكلاس';
+
+  @override
+  String get availableQuizzes => 'الاختبارات المتاحة';
+
+  @override
+  String get attendance => 'الحضور';
+
+  @override
+  String get myAttendance => 'حضوري';
+
+  @override
+  String get noSessionsYet => 'لا توجد جلسات حتى الآن';
+
+  @override
+  String attendedSessions(int attended, int total) {
+    return 'حضرت $attended من أصل $total جلسات';
+  }
+
+  @override
+  String get present => 'حاضر';
+
+  @override
+  String get absent => 'غائب';
+
+  @override
+  String get enterClassCode => 'أدخل كود الكلاس';
+
+  @override
+  String get toJoinTheClass => 'أدخل الكود للانضمام إلى الكلاس';
+
+  @override
+  String get classCodeHint => 'مثال: NCTU-8429';
+
+  @override
+  String get enterClassCodeRequired => 'من فضلك أدخل كود الكلاس';
+
+  @override
+  String get studentCode => 'كود الطالب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutFailed => 'فشل تسجيل الخروج. حاول مرة أخرى.';
+
+  @override
+  String get signOutConfirmation => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get noDataAvailable => 'No data available';
 }

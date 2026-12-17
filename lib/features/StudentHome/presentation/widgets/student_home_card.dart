@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
 
@@ -7,8 +8,8 @@ class StudentHomeCard extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onTap;
 
-  /// Accent color of the icon bubble (each card can have its own)
-  final Color tint;
+  /// Optional accent color
+  final Color? tint;
 
   const StudentHomeCard({
     super.key,
@@ -16,30 +17,36 @@ class StudentHomeCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onTap,
-    this.tint = AppColors.primaryGreen,
+    this.tint,
   });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final effectiveTint = tint ?? colors.primaryGreen;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
-        splashColor: tint.withOpacity(0.06),
-        highlightColor: tint.withOpacity(0.04),
+        splashColor: effectiveTint.withOpacity(0.06),
+        highlightColor: effectiveTint.withOpacity(0.04),
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
-              color: AppColors.neutral.withOpacity(0.45),
+              color: colors.neutral.withOpacity(0.45),
             ),
           ),
           child: Row(
             children: [
-              _IconBubble(icon: icon, tint: tint),
+              _IconBubble(
+                icon: icon,
+                tint: effectiveTint,
+              ),
 
               const SizedBox(width: 15),
 
@@ -49,19 +56,21 @@ class StudentHomeCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primaryText,
+                        color: colors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 5),
+
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         height: 1.35,
-                        color: AppColors.secondaryText,
+                        color: colors.secondaryText,
                       ),
                     ),
                   ],
@@ -75,13 +84,13 @@ class StudentHomeCard extends StatelessWidget {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: tint.withOpacity(0.09),
+                  color: effectiveTint.withOpacity(0.09),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 11,
-                  color: tint,
+                  color: effectiveTint,
                 ),
               ),
             ],
@@ -96,10 +105,15 @@ class _IconBubble extends StatelessWidget {
   final IconData icon;
   final Color tint;
 
-  const _IconBubble({required this.icon, required this.tint});
+  const _IconBubble({
+    required this.icon,
+    required this.tint,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return SizedBox(
       width: 56,
       height: 56,
@@ -122,7 +136,11 @@ class _IconBubble extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Icon(icon, size: 26, color: tint),
+            child: Icon(
+              icon,
+              size: 26,
+              color: tint,
+            ),
           ),
 
           // Little decorative dots
@@ -135,10 +153,14 @@ class _IconBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 color: tint.withOpacity(0.28),
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.surface, width: 2),
+                border: Border.all(
+                  color: colors.surface,
+                  width: 2,
+                ),
               ),
             ),
           ),
+
           Positioned(
             bottom: -2,
             left: -2,

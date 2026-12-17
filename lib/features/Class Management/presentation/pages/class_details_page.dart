@@ -20,8 +20,6 @@ import '../widgets/join_code_card.dart';
 
 class ClassDetailsPage extends StatelessWidget {
   final ClassEntity classEntity;
-
-  // تحديد هل الصفحة مفتوحة من الطالب أم المدرس
   final bool isStudent;
 
   const ClassDetailsPage({
@@ -51,7 +49,6 @@ class _ClassDetailsView extends StatelessWidget {
     required this.isStudent,
   });
 
-  // الرجوع للصفحة الرئيسية للطالب
   void _goBack(BuildContext context) {
     if (isStudent) {
       Navigator.pushNamedAndRemoveUntil(
@@ -66,6 +63,8 @@ class _ClassDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return PopScope(
       canPop: !isStudent,
       onPopInvokedWithResult: (didPop, result) {
@@ -76,7 +75,7 @@ class _ClassDetailsView extends StatelessWidget {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.screenBackground,
+        backgroundColor: colors.screenBackground,
         body: SafeArea(
           child: Selector<ClassDetailsProvider, ClassEntity>(
             selector: (_, p) => p.classEntity,
@@ -89,10 +88,10 @@ class _ClassDetailsView extends StatelessWidget {
                     child: IconButton(
                       onPressed: () => _goBack(context),
                       padding: EdgeInsets.zero,
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_ios_new_rounded,
                         size: 20,
-                        color: AppColors.primaryText,
+                        color: colors.primaryText,
                       ),
                     ),
                   ),
@@ -105,13 +104,13 @@ class _ClassDetailsView extends StatelessWidget {
                         width: 56,
                         height: 56,
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: colors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.neutral),
+                          border: Border.all(color: colors.neutral),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.menu_book_rounded,
-                          color: AppColors.primaryGreen,
+                          color: colors.primaryGreen,
                           size: 28,
                         ),
                       ),
@@ -124,13 +123,17 @@ class _ClassDetailsView extends StatelessWidget {
                               c.name,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.pageTitle,
+                              style: AppTextStyles.pageTitle.copyWith(
+                                color: colors.primaryText,
+                              ),
                             ),
                             if (c.level.isNotEmpty) ...[
                               const SizedBox(height: 2),
                               Text(
                                 c.level,
-                                style: AppTextStyles.greeting,
+                                style: AppTextStyles.greeting.copyWith(
+                                  color: colors.secondaryText,
+                                ),
                               ),
                             ],
                           ],
@@ -160,23 +163,26 @@ class _ClassDetailsView extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: colors.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: AppColors.neutral.withValues(alpha: 0.6),
+                          color: colors.neutral.withValues(alpha: 0.6),
                         ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             AppStrings.description,
-                            style: AppTextStyles.fieldLabel,
+                            style: AppTextStyles.fieldLabel.copyWith(
+                              color: colors.primaryText,
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             c.description,
                             style: AppTextStyles.cardSubtitle.copyWith(
+                              color: colors.secondaryText,
                               height: 1.5,
                             ),
                           ),

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:nctu_app/core/constant/app_color.dart';
-import 'package:nctu_app/core/constant/app_text_style.dart';
 
+import 'package:flutter/material.dart';
+import 'package:nctu_app/core/constant/app_text_style.dart';
+import 'package:nctu_app/core/constant/app_color.dart';
 
 class AnimatedActionCard extends StatelessWidget {
   final String title;
@@ -24,12 +24,20 @@ class AnimatedActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = isActive ? AppColors.surface : AppColors.primaryText;
-    final subtitleColor = isActive ? AppColors.neutral : AppColors.secondaryText;
-    final iconColor = isActive ? AppColors.surface : AppColors.primaryGreen;
+    final colors = context.colors;
+
+    final titleColor =
+        isActive ? colors.onPrimary : colors.primaryText;
+
+    final subtitleColor =
+        isActive ? colors.onPrimary : colors.secondaryText;
+
+    final iconColor =
+        isActive ? colors.onPrimary : colors.primaryGreen;
+
     final iconBg = isActive
-        ? AppColors.surface.withOpacity(0.15)
-        : AppColors.screenBackground;
+        ? colors.onPrimary.withOpacity(0.15)
+        : colors.screenBackground;
 
     return AnimatedScale(
       scale: isActive ? 1.04 : 1.0,
@@ -42,17 +50,19 @@ class AnimatedActionCard extends StatelessWidget {
           curve: _curve,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: isActive ? AppColors.primaryGreen : AppColors.surface,
+            color: isActive
+                ? colors.primaryGreen
+                : colors.surface,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: isActive
-                  ? AppColors.primaryGreen
-                  : AppColors.neutral.withOpacity(0.6),
+                  ? colors.primaryGreen
+                  : colors.neutral.withOpacity(0.6),
             ),
             boxShadow: isActive
                 ? [
                     BoxShadow(
-                      color: AppColors.primaryGreen.withOpacity(0.30),
+                      color: colors.primaryGreen.withOpacity(0.30),
                       blurRadius: 16,
                       offset: const Offset(0, 8),
                     ),
@@ -73,7 +83,8 @@ class AnimatedActionCard extends StatelessWidget {
                 child: TweenAnimationBuilder<Color?>(
                   tween: ColorTween(end: iconColor),
                   duration: _duration,
-                  builder: (_, color, __) => Icon(icon, color: color),
+                  builder: (_, color, __) =>
+                      Icon(icon, color: color),
                 ),
               ),
               const SizedBox(width: 14),
@@ -83,14 +94,17 @@ class AnimatedActionCard extends StatelessWidget {
                   children: [
                     AnimatedDefaultTextStyle(
                       duration: _duration,
-                      style: AppTextStyles.cardTitle.copyWith(color: titleColor),
+                      style: AppTextStyles.cardTitle.copyWith(
+                        color: titleColor,
+                      ),
                       child: Text(title),
                     ),
                     const SizedBox(height: 2),
                     AnimatedDefaultTextStyle(
                       duration: _duration,
-                      style: AppTextStyles.cardSubtitle
-                          .copyWith(color: subtitleColor),
+                      style: AppTextStyles.cardSubtitle.copyWith(
+                        color: subtitleColor,
+                      ),
                       child: Text(subtitle),
                     ),
                   ],
@@ -99,8 +113,10 @@ class AnimatedActionCard extends StatelessWidget {
               TweenAnimationBuilder<Color?>(
                 tween: ColorTween(end: subtitleColor),
                 duration: _duration,
-                builder: (_, color, __) =>
-                    Icon(Icons.chevron_right, color: color),
+                builder: (_, color, __) => Icon(
+                  Icons.chevron_right,
+                  color: color,
+                ),
               ),
             ],
           ),

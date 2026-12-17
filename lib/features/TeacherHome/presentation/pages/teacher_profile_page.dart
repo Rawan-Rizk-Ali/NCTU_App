@@ -1,6 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:nctu_app/core/constant/app_color.dart';
-import 'package:nctu_app/core/constant/app_strings.dart';
+import 'package:nctu_app/l10n/app_localizations.dart';
 import 'package:nctu_app/features/TeacherHome/presentation/pages/teacher_edit_profile_page.dart';
 import 'package:provider/provider.dart';
 
@@ -13,21 +14,23 @@ class TeacherProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<TeacherHomeProvider>(
       builder: (context, provider, _) {
+        final l10n = AppLocalizations.of(context)!;
         final profile = provider.profile;
+        final colors = context.colors;
 
         return Scaffold(
-          backgroundColor: AppColors.screenBackground,
+          backgroundColor: colors.screenBackground,
           appBar: AppBar(
-            title: const Text(AppStrings.myProfile),
+            title: Text(l10n.myProfile),
             centerTitle: true,
-            backgroundColor: AppColors.screenBackground,
-            foregroundColor: AppColors.primaryGreen,
+            backgroundColor: colors.screenBackground,
+            foregroundColor: colors.primaryGreen,
             elevation: 0,
-                        actions: [
+            actions: [
               if (profile != null)
                 IconButton(
                   icon: const Icon(Icons.edit_outlined),
-                  tooltip: AppStrings.editProfile,
+                  tooltip: l10n.editProfile,
                   onPressed: () {
                     Navigator.push(
                       context,
@@ -43,9 +46,9 @@ class TeacherProfilePage extends StatelessWidget {
             ],
           ),
           body: provider.isLoadingProfile
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(
-                    color: AppColors.primaryGreen,
+                    color: colors.primaryGreen,
                   ),
                 )
               : profile == null
@@ -55,25 +58,25 @@ class TeacherProfilePage extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.person_off_outlined,
                               size: 55,
-                              color: AppColors.secondaryText,
+                              color: colors.secondaryText,
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              provider.error ?? AppStrings.unableToLoadProfile,
+                              provider.error ?? l10n.unableToLoadProfile,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: AppColors.secondaryText,
+                              style: TextStyle(
+                                color: colors.secondaryText,
                               ),
                             ),
                             TextButton(
                               onPressed: provider.loadProfile,
-                              child: const Text(
-                                AppStrings.tryAgain,
+                              child: Text(
+                                l10n.retry,
                                 style: TextStyle(
-                                  color: AppColors.primaryGreen,
+                                  color: colors.primaryGreen,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -83,76 +86,92 @@ class TeacherProfilePage extends StatelessWidget {
                       ),
                     )
                   : RefreshIndicator(
-                      color: AppColors.primaryGreen,
+                      color: colors.primaryGreen,
                       onRefresh: provider.loadProfile,
                       child: ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.all(20),
                         children: [
-                          _profileHeader(profile.name, profile.gender),
+                          _profileHeader(
+                            context,
+                            profile.name,
+                            profile.gender,
+                            l10n,
+                          ),
                           const SizedBox(height: 25),
-
-                          _sectionTitle(AppStrings.personalInformation),
-                          _infoCard([
+                          _sectionTitle(context, l10n.personalInformation),
+                          _infoCard(context, [
                             _infoTile(
+                              context,
                               Icons.person_outline,
-                              AppStrings.fullName,
+                              l10n.fullName,
                               profile.name,
+                              l10n.notProvided,
                             ),
                             _infoTile(
+                              context,
                               Icons.email_outlined,
-                              AppStrings.emailAddress,
+                              l10n.emailAddress,
                               profile.email,
+                              l10n.notProvided,
                             ),
                             _infoTile(
+                              context,
                               Icons.phone_outlined,
-                              AppStrings.phoneNumber,
+                              l10n.phoneNumber,
                               profile.phone,
+                              l10n.notProvided,
                             ),
                           ]),
-
                           const SizedBox(height: 22),
-
-                          _sectionTitle(AppStrings.academicInformation),
-                          _infoCard([
+                          _sectionTitle(context, l10n.academicInformation),
+                          _infoCard(context, [
                             _infoTile(
+                              context,
                               Icons.badge_outlined,
-                              AppStrings.universityId,
+                              l10n.universityId,
                               profile.universityId,
+                              l10n.notProvided,
                             ),
                             _infoTile(
+                              context,
                               Icons.numbers,
-                              AppStrings.code,
+                              l10n.code,
                               profile.code,
+                              l10n.notProvided,
                             ),
                             _infoTile(
+                              context,
                               Icons.account_balance_outlined,
-                              AppStrings.department,
+                              l10n.department,
                               profile.department,
+                              l10n.notProvided,
                             ),
                             _infoTile(
+                              context,
                               Icons.person_2_outlined,
-                              AppStrings.gender,
-                              profile.gender,
+                              l10n.gender,
+                              profile.gender.toLowerCase() == 'female'
+                                  ? l10n.female
+                                  : l10n.male,
+                              l10n.notProvided,
                             ),
                           ]),
-
                           const SizedBox(height: 22),
-
-                          _sectionTitle(AppStrings.myCourses),
+                          _sectionTitle(context, l10n.myCourses),
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(18),
-                            decoration: _cardDecoration(),
+                            decoration: _cardDecoration(context),
                             child: Wrap(
                               spacing: 10,
                               runSpacing: 10,
                               children: profile.courses.isEmpty
                                   ? [
-                                      const Text(
-                                        AppStrings.noCoursesAvailable,
+                                      Text(
+                                        l10n.noCoursesAvailable,
                                         style: TextStyle(
-                                          color: AppColors.secondaryText,
+                                          color: colors.secondaryText,
                                         ),
                                       ),
                                     ]
@@ -160,10 +179,10 @@ class TeacherProfilePage extends StatelessWidget {
                                       return Chip(
                                         label: Text(course),
                                         backgroundColor:
-                                            AppColors.neutral.withOpacity(0.35),
+                                            colors.neutral.withOpacity(0.35),
                                         side: BorderSide.none,
-                                        labelStyle: const TextStyle(
-                                          color: AppColors.primaryGreen,
+                                        labelStyle: TextStyle(
+                                          color: colors.primaryGreen,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       );
@@ -178,77 +197,94 @@ class TeacherProfilePage extends StatelessWidget {
     );
   }
 
-  Widget _profileHeader(String name, String gender) {
+  Widget _profileHeader(
+    BuildContext context,
+    String name,
+    String gender,
+    AppLocalizations l10n,
+  ) {
+    final colors = context.colors;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(25),
       decoration: BoxDecoration(
-        color: AppColors.primaryGreen,
+        color: colors.primaryGreen,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Column(
         children: [
           CircleAvatar(
             radius: 42,
-            backgroundColor: AppColors.surface,
+            backgroundColor: colors.surface,
             child: Icon(
-              gender.toLowerCase() == AppStrings.female
+              gender.toLowerCase() == 'female'
                   ? Icons.face_3
                   : Icons.face_6,
               size: 48,
-              color: AppColors.primaryGreen,
+              color: colors.primaryGreen,
             ),
           ),
           const SizedBox(height: 14),
           Text(
             name.isEmpty
-                ? AppStrings.teacherLabel
-                : '${AppStrings.doctorPrefix} $name',
+                ? l10n.teacherLabel
+                : '${l10n.doctorPrefix} $name',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: AppColors.surface,
+              color: colors.surface,
             ),
           ),
           const SizedBox(height: 5),
           Text(
-            AppStrings.teacherAccount,
-            style: TextStyle(color: AppColors.surface.withOpacity(0.7)),
+            l10n.teacherAccount,
+            style: TextStyle(
+              color: colors.surface.withOpacity(0.7),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _sectionTitle(String title) {
+  Widget _sectionTitle(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.bold,
-          color: AppColors.primaryGreen,
+          color: context.colors.primaryGreen,
         ),
       ),
     );
   }
 
-  Widget _infoCard(List<Widget> children) {
+  Widget _infoCard(BuildContext context, List<Widget> children) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: _cardDecoration(),
+      decoration: _cardDecoration(context),
       child: Column(children: children),
     );
   }
 
-  Widget _infoTile(IconData icon, String title, String value) {
+  Widget _infoTile(
+    BuildContext context,
+    IconData icon,
+    String title,
+    String value,
+    String notProvided,
+  ) {
+    final colors = context.colors;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 15),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.primaryGreen, size: 23),
+          Icon(icon, color: colors.primaryGreen, size: 23),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -256,18 +292,18 @@ class TeacherProfilePage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.secondaryText,
+                    color: colors.secondaryText,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  value.isEmpty ? AppStrings.notProvided : value,
-                  style: const TextStyle(
+                  value.isEmpty ? notProvided : value,
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.primaryText,
+                    color: colors.primaryText,
                   ),
                 ),
               ],
@@ -278,14 +314,18 @@ class TeacherProfilePage extends StatelessWidget {
     );
   }
 
-  BoxDecoration _cardDecoration() {
+  BoxDecoration _cardDecoration(BuildContext context) {
+    final colors = context.colors;
+
     return BoxDecoration(
-      color: AppColors.surface,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: AppColors.neutral.withOpacity(0.5)),
+      border: Border.all(
+        color: colors.neutral.withOpacity(0.5),
+      ),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.035),
+          color: colors.primaryText.withOpacity(0.035),
           blurRadius: 12,
           offset: const Offset(0, 4),
         ),

@@ -50,12 +50,14 @@ class StudentBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         border: Border(
           top: BorderSide(
-            color: AppColors.neutral.withOpacity(0.5),
+            color: colors.neutral.withOpacity(0.5),
           ),
         ),
       ),
@@ -65,8 +67,8 @@ class StudentBottomNav extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        selectedItemColor: AppColors.primaryGreen,
-        unselectedItemColor: AppColors.secondaryText,
+        selectedItemColor: colors.primaryGreen,
+        unselectedItemColor: colors.secondaryText,
         selectedFontSize: 11,
         unselectedFontSize: 11,
         items: const [
